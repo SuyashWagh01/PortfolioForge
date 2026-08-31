@@ -39,6 +39,9 @@ public class PortfolioServiceImpl implements PortfolioService {
         portfolio.setDescription(request.getDescription());
         portfolio.setSlug(request.getSlug());
         portfolio.setTheme(request.getTheme());
+        portfolio.setGithubUrl(request.getGithubUrl());
+        portfolio.setLeetcodeUrl(request.getLeetcodeUrl());
+        portfolio.setLinkedinUrl(request.getLinkedinUrl());
         portfolio.setUser(user);
 
         Portfolio savedPortfolio = portfolioRepository.save(portfolio);
@@ -83,6 +86,9 @@ public class PortfolioServiceImpl implements PortfolioService {
         portfolio.setDescription(request.getDescription());
         portfolio.setSlug(request.getSlug());
         portfolio.setTheme(request.getTheme());
+        portfolio.setGithubUrl(request.getGithubUrl());
+        portfolio.setLeetcodeUrl(request.getLeetcodeUrl());
+        portfolio.setLinkedinUrl(request.getLinkedinUrl());
 
         Portfolio updatedPortfolio = portfolioRepository.save(portfolio);
         return mapToResponse(updatedPortfolio);
@@ -103,6 +109,9 @@ public class PortfolioServiceImpl implements PortfolioService {
         response.setDescription(portfolio.getDescription());
         response.setSlug(portfolio.getSlug());
         response.setTheme(portfolio.getTheme());
+        response.setGithubUrl(portfolio.getGithubUrl());
+        response.setLeetcodeUrl(portfolio.getLeetcodeUrl());
+        response.setLinkedinUrl(portfolio.getLinkedinUrl());
         response.setUserId(portfolio.getUser().getId());
         response.setCreatedAt(portfolio.getCreatedAt());
         return response;

@@ -10,6 +10,9 @@ public class PortfolioResponse {
     private String description;
     private String slug;
     private String theme;
+    private String githubUrl;
+    private String leetcodeUrl;
+    private String linkedinUrl;
     private Long userId;
     private LocalDateTime createdAt;
 

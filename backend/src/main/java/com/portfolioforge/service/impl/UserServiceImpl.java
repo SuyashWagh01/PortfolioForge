@@ -66,6 +66,7 @@ public class UserServiceImpl implements UserService {
         response.setFirstName(user.getFirstName());
         response.setLastName(user.getLastName());
         response.setRole(user.getRole());
+        response.setPremium(user.isPremium());
         response.setCreatedAt(user.getCreatedAt());
         return response;
     }

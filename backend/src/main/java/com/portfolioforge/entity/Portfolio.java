@@ -33,6 +33,15 @@ public class Portfolio {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
+    @Column(name = "github_url")
+    private String githubUrl;
+
+    @Column(name = "leetcode_url")
+    private String leetcodeUrl;
+
+    @Column(name = "linkedin_url")
+    private String linkedinUrl;
+
     @OneToMany(mappedBy = "portfolio", cascade = CascadeType.ALL)
     private List<Project> projects = new ArrayList<>();
 
@@ -41,6 +50,9 @@ public class Portfolio {
 
     @OneToMany(mappedBy = "portfolio", cascade = CascadeType.ALL)
     private List<Experience> experiences = new ArrayList<>();
+
+    @OneToMany(mappedBy = "portfolio", cascade = CascadeType.ALL)
+    private List<Education> educations = new ArrayList<>();
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;

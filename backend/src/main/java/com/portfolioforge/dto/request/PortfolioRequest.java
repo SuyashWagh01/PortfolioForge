@@ -15,5 +15,9 @@ public class PortfolioRequest {
     private String slug;
     
     private String theme;
+    
+    private String githubUrl;
+    private String leetcodeUrl;
+    private String linkedinUrl;
 
     }

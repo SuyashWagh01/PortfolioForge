@@ -40,6 +40,9 @@ public class User {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     private List<Portfolio> portfolios = new ArrayList<>();
 
+    @Column(name = "is_premium", nullable = false)
+    private boolean isPremium = false;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
