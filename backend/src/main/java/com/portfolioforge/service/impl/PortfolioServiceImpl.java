@@ -12,6 +12,7 @@ import com.portfolioforge.service.interfaces.PortfolioService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -19,6 +20,8 @@ public class PortfolioServiceImpl implements PortfolioService {
 
     private final PortfolioRepository portfolioRepository;
     private final UserRepository userRepository;
+    
+    private static final Set<String> PREMIUM_TEMPLATES = Set.of("premium-pro", "premium-glass", "premium-3d");
 
     public PortfolioServiceImpl(PortfolioRepository portfolioRepository, UserRepository userRepository) {
         this.portfolioRepository = portfolioRepository;
@@ -32,6 +35,10 @@ public class PortfolioServiceImpl implements PortfolioService {
 
         if (portfolioRepository.existsBySlug(request.getSlug())) {
             throw new BadRequestException("Portfolio with this slug already exists");
+        }
+        
+        if (PREMIUM_TEMPLATES.contains(request.getTheme()) && !user.isPremium()) {
+            throw new BadRequestException("Premium subscription required for this template");
         }
 
         Portfolio portfolio = new Portfolio();
@@ -80,6 +87,10 @@ public class PortfolioServiceImpl implements PortfolioService {
         // Check if slug is being updated and already exists
         if (!portfolio.getSlug().equals(request.getSlug()) && portfolioRepository.existsBySlug(request.getSlug())) {
             throw new BadRequestException("Portfolio with this slug already exists");
+        }
+        
+        if (PREMIUM_TEMPLATES.contains(request.getTheme()) && !portfolio.getUser().isPremium()) {
+            throw new BadRequestException("Premium subscription required for this template");
         }
 
         portfolio.setTitle(request.getTitle());

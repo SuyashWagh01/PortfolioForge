@@ -3,10 +3,10 @@ import { useNavigate, Link } from 'react-router-dom';
 import api from '../services/api';
 import { AuthContext } from '../context/AuthContext';
 import { LogIn } from 'lucide-react';
-import './Auth.css';
+import Button from '../components/Button';
 
 const Login = () => {
-    const [credentials, setCredentials] = useState({ usernameOrEmail: '', password: '' });
+    const [credentials, setCredentials] = useState({ email: '', password: '' });
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     
@@ -34,48 +34,50 @@ const Login = () => {
     };
 
     return (
-        <div className="auth-container">
-            <div className="glass-panel auth-card">
-                <div className="auth-header">
-                    <LogIn size={40} className="auth-icon" />
-                    <h2>Welcome Back</h2>
-                    <p>Sign in to continue to PortfolioForge</p>
+        <div className="min-h-screen flex items-center justify-center p-4">
+            <div className="w-full max-w-[420px] p-10 bg-[rgba(255,255,255,0.8)] backdrop-blur-md border border-border-color rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+                <div className="text-center mb-8 flex flex-col items-center">
+                    <LogIn size={40} className="text-accent-primary mb-4" />
+                    <h2 className="text-2xl font-semibold mb-2">Welcome Back</h2>
+                    <p className="text-text-secondary text-sm">Sign in to continue to PortfolioForge</p>
                 </div>
                 
-                <form onSubmit={handleSubmit}>
-                    <div className="form-group">
-                        <label>Username or Email</label>
+                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                    <div className="flex flex-col gap-2">
+                        <label className="text-sm font-medium text-text-secondary">Email</label>
                         <input 
-                            type="text" 
-                            name="usernameOrEmail" 
-                            value={credentials.usernameOrEmail} 
+                            type="email" 
+                            name="email" 
+                            value={credentials.email} 
                             onChange={handleChange} 
-                            placeholder="Enter your username or email"
-                            required 
+                            placeholder="Enter your email"
+                            required
+                            className="w-full px-4 py-3 bg-[rgba(255,255,255,0.9)] border border-border-color rounded-lg text-text-primary text-base transition-all duration-200 focus:outline-none focus:border-accent-primary focus:shadow-[0_0_0_2px_rgba(99,102,241,0.2)]"
                         />
                     </div>
                     
-                    <div className="form-group">
-                        <label>Password</label>
+                    <div className="flex flex-col gap-2">
+                        <label className="text-sm font-medium text-text-secondary">Password</label>
                         <input 
                             type="password" 
                             name="password" 
                             value={credentials.password} 
                             onChange={handleChange} 
                             placeholder="Enter your password"
-                            required 
+                            required
+                            className="w-full px-4 py-3 bg-[rgba(255,255,255,0.9)] border border-border-color rounded-lg text-text-primary text-base transition-all duration-200 focus:outline-none focus:border-accent-primary focus:shadow-[0_0_0_2px_rgba(99,102,241,0.2)]"
                         />
                     </div>
                     
-                    {error && <div className="error-message">{error}</div>}
+                    {error && <div className="text-red-500 text-sm mt-1">{error}</div>}
                     
-                    <button type="submit" className="btn-primary mt-4" disabled={loading}>
+                    <Button type="submit" disabled={loading} className="w-full mt-2">
                         {loading ? 'Signing in...' : 'Sign In'}
-                    </button>
+                    </Button>
                 </form>
                 
-                <div className="auth-footer text-center mt-4">
-                    <p>Don't have an account? <Link to="/register">Register here</Link></p>
+                <div className="text-center mt-6 text-sm text-text-secondary">
+                    <p>Don't have an account? <Link to="/register" className="text-accent-primary font-medium hover:text-text-primary transition-colors">Register here</Link></p>
                 </div>
             </div>
         </div>

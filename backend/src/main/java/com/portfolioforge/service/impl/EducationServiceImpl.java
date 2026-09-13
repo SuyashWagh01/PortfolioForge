@@ -26,11 +26,11 @@ public class EducationServiceImpl implements EducationService {
     }
 
     @Override
-    public EducationResponse addEducation(Long portfolioId, EducationRequest request, String username) {
+    public EducationResponse addEducation(Long portfolioId, EducationRequest request, String email) {
         Portfolio portfolio = portfolioRepository.findById(portfolioId)
                 .orElseThrow(() -> new ResourceNotFoundException("Portfolio not found with id: " + portfolioId));
 
-        if (!portfolio.getUser().getUsername().equals(username)) {
+        if (!portfolio.getUser().getEmail().equals(email)) {
             throw new BadRequestException("You don't have permission to modify this portfolio");
         }
 
@@ -57,11 +57,11 @@ public class EducationServiceImpl implements EducationService {
     }
 
     @Override
-    public EducationResponse updateEducation(Long educationId, EducationRequest request, String username) {
+    public EducationResponse updateEducation(Long educationId, EducationRequest request, String email) {
         Education education = educationRepository.findById(educationId)
                 .orElseThrow(() -> new ResourceNotFoundException("Education not found with id: " + educationId));
 
-        if (!education.getPortfolio().getUser().getUsername().equals(username)) {
+        if (!education.getPortfolio().getUser().getEmail().equals(email)) {
             throw new BadRequestException("You don't have permission to modify this education entry");
         }
 
@@ -76,11 +76,11 @@ public class EducationServiceImpl implements EducationService {
     }
 
     @Override
-    public void deleteEducation(Long educationId, String username) {
+    public void deleteEducation(Long educationId, String email) {
         Education education = educationRepository.findById(educationId)
                 .orElseThrow(() -> new ResourceNotFoundException("Education not found with id: " + educationId));
 
-        if (!education.getPortfolio().getUser().getUsername().equals(username)) {
+        if (!education.getPortfolio().getUser().getEmail().equals(email)) {
             throw new BadRequestException("You don't have permission to modify this education entry");
         }
 

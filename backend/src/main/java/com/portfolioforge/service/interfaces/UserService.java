@@ -6,5 +6,7 @@ import com.portfolioforge.dto.response.UserResponse;
 public interface UserService {
     UserResponse registerUser(UserRegistrationRequest request);
     UserResponse getUserById(Long id);
-    UserResponse getUserByUsername(String username);
+    UserResponse getUserByEmail(String email);
+    UserResponse updateUser(Long id, com.portfolioforge.dto.request.UserUpdateRequest request);
+    void deleteUser(Long id);
 }

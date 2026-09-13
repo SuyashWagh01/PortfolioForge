@@ -3,7 +3,7 @@ spring:
     name: PortfolioForge Backend
 
   datasource:
-    url: jdbc:mysql://localhost:3306/portfolioforge_db
+    url: jdbc:mysql://localhost:3307/portfolioforge_db
     username: root
     password: root
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -34,3 +34,8 @@ jwt:
   secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
   expiration: 86400000 # 1 day
   refreshExpiration: 604800000 # 7 days
+
+razorpay:
+  key:
+    id: rzp_test_TbZCmDyTr4Odoz
+    secret: sebvhAMnDgsR3RcQ4LHrg0Zb

@@ -1,7 +1,7 @@
 -- Insert User (Assuming Role enum USER corresponds to string 'USER')
 -- We use INSERT IGNORE to prevent errors if the data already exists upon application restart
-INSERT IGNORE INTO users (id, username, email, password, first_name, last_name, role, created_at)
-VALUES (1, 'johndoe', 'johndoe@example.com', 'password123', 'John', 'Doe', 'USER', NOW());
+INSERT IGNORE INTO users (id, email, password, first_name, last_name, role, is_premium, created_at)
+VALUES (1, 'johndoe@example.com', 'password123', 'John', 'Doe', 'USER', false, NOW());
 
 -- Insert Portfolio
 INSERT IGNORE INTO portfolios (id, title, description, slug, theme, user_id, created_at)
